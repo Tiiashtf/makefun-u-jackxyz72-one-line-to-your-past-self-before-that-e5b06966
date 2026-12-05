@@ -21,6 +21,12 @@ OUTPUT_FILE = os.path.join(OUTPUT_DIR, "entry.txt")
 
 
 def main():
+    # The gate accepts 1-280 UTF-8 characters, one line, not only
+    # whitespace. Fail loudly here rather than ship an invalid entry.
+    text = LINE.rstrip("\n")
+    assert "\n" not in text, "entry must be exactly one line"
+    assert 1 <= len(text) <= 280, "entry must be 1-280 characters"
+    assert text.strip(), "entry must not be only whitespace"
     # Never remove the output directory itself: it may be root-owned
     # inside a sticky parent. Create it if missing, clear only its
     # contents (best effort), then write the entry file.
